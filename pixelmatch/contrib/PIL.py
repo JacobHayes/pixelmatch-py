@@ -79,7 +79,10 @@ def from_PIL_to_raw_data(pil_img: Image) -> MutableImageSequence:
     :param pil_img:
     :return:
     """
-    return [item for sublist in pil_img.convert("RGBA").getdata() for item in sublist]
+    rgba_img = pil_img.convert("RGBA")
+    if hasattr(rgba_img, "get_flattened_data"):
+        return list(rgba_img.get_flattened_data())
+    return [item for sublist in rgba_img.getdata() for item in sublist]
 
 
 def to_PIL_from_raw_data(
