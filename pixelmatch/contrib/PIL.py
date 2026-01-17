@@ -1,4 +1,5 @@
 """Functions to facilitate direct comparison of PIL.Image instances"""
+
 from typing import List, Optional, Tuple
 
 from PIL.Image import Image

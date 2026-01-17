@@ -1,32 +1,33 @@
-[tool.poetry]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
 name = "pixelmatch"
-version = "0.3.0"
+version = "0.4.0"
 description = "A pixel-level image comparison library."
-authors = ["Wu Haotian <whtsky@gmail.com>"]
-license = "ISC"
+authors = [{ name = "Wu Haotian", email = "whtsky@gmail.com" }]
+license = { text = "ISC" }
 readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.urls]
 repository = "https://github.com/whtsky/pixelmatch-py"
-packages = [
-    {include = "pixelmatch"},
-    {include = "pixelmatch/py.typed"},
+
+[dependency-groups]
+dev = [
+  "black",
+  "mypy",
+  "pillow",
+  "pytest",
+  "pytest-benchmark",
+  "pytest-cov",
+  "pytest-mypy",
 ]
 
-[tool.poetry.dependencies]
-python = "^3.7"
-
-[tool.poetry.dev-dependencies]
-black = "^21.12b0"
-pytest = "^7.1.2"
-pytest-cov = "^3.0.0"
-pillow = "^7.2.0"
-codecov = "^2.1.12"
-pytest-benchmark = "^3.4.1"
-pytest-mypy = "^0.10.3"
-mypy = "^0.931"
-
-[build-system]
-requires = ["poetry_core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
-
 [tool.black]
-target-version = ['py36']
+target-version = ['py310']
+
+[tool.hatch.build.targets.wheel]
+packages = ["pixelmatch"]
